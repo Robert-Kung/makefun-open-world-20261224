@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMBER DRIFT: ride the wind roads to Cape Lighthouse</title>
+<link rel="icon" href="./art/ember-emblem.svg">
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module" src="./src/main.js"></script>
+</head>
+<body data-phase="loading">
+<canvas id="world" tabindex="0" aria-label="Ember Drift: fly a sky lantern and walk the coast to the lighthouse"></canvas>
+<div id="beacons" aria-hidden="true"></div>
+
+<section id="hud">
+	<header id="top-row">
+		<div id="task"><img src="./art/ember-emblem.svg" alt=""><div><em>EMBER DRIFT</em><h2><span>DELIVER EMBER <i>→</i> CAPE LIGHTHOUSE</span><b id="distance"></b></h2><p id="advice"></p></div></div>
+		<div id="sun-clock"><span>SUNSET IN</span><b id="sunset">8:00</b><div id="sun-track"><i id="sun-dot"></i></div></div>
+	</header>
+	<figure id="corner"><canvas id="corner-chart" width="568" height="400"></canvas><figcaption><span id="progress"></span><kbd>M</kbd></figcaption></figure>
+	<div id="ladder" aria-label="Wind ladder: the wind in each height layer">
+		<div class="layers">
+			<div class="layer" id="layer-high"><span>RIDGE MONSOON</span><i class="needle"></i><b class="speed"></b></div>
+			<div class="layer" id="layer-mid"><span>VALLEY WIND</span><i class="needle"></i><b class="speed"></b></div>
+			<div class="layer" id="layer-low"><span>SEA BREEZE</span><i class="needle"></i><b class="speed"></b></div>
+			<div id="ceiling"></div><div id="float"><b id="altitude"></b></div>
+		</div>
+	</div>
+	<div id="foot-strip"><b>ON FOOT</b><span id="footing"></span><p id="board"><kbd>F</kbd>BOARD LANTERN<span id="lantern-far"></span></p></div>
+	<div id="gauges">
+		<label><img src="./art/hearth-flame.svg" alt="">EMBER</label><div class="bar"><i id="ember"></i></div>
+		<label><img src="./art/oil-flask.svg" alt="">OIL</label><div class="bar oil"><i id="fuel"></i></div>
+	</div>
+	<div id="prompt" hidden><kbd id="prompt-key"></kbd><span id="prompt-label"></span></div>
+</section>
+<div id="toast"><b id="toast-title"></b><span id="toast-text"></span></div>
+
+<section id="chart-sheet" aria-label="Sea chart">
+	<header><h2>THE EMBER COAST</h2><em>Click to set a waypoint</em><button id="close-chart" type="button">CLOSE <kbd>M</kbd></button></header>
+	<canvas id="sheet-chart" width="720" height="720"></canvas>
+	<footer><span class="low">0–28 m SEA BREEZE</span><span class="mid">28–62 m VALLEY WIND</span><span class="high">62–105 m RIDGE MONSOON</span></footer>
+</section>
+
+<section id="title" class="card">
+	<h1>EMBER DRIFT</h1>
+	<p>Carry the ember to Cape Lighthouse before the sun goes down. Your lantern only rises and sinks: <strong>choose a height, and the wind there chooses the way.</strong> Land, climb and light the old hearths to turn the wind itself.</p>
+	<ul>
+		<li><kbd>W</kbd> feed the flame, rise</li><li><kbd>S</kbd> vent, sink</li><li><kbd>A</kbd><kbd>D</kbd> turn</li>
+		<li><kbd>F</kbd> step out or climb aboard</li><li><kbd>E</kbd> light, read, give</li><li><kbd>M</kbd> sea chart</li>
+		<li><kbd>WASD</kbd> walk, <kbd>Space</kbd> jump</li><li>Drag to look around</li><li><kbd>N</kbd> sound: <span id="sound-state">on</span></li>
+	</ul>
+	<button id="set-off" type="button">SET OFF <kbd>Enter</kbd></button>
+</section>
+<section id="pause" class="card"><h1>PAUSED</h1><p>The wind holds its breath.</p><button id="resume" type="button">RESUME</button><button id="restart" type="button" class="quiet">START THE EVENING AGAIN</button></section>
+<section id="journal" class="card"><h1 id="journal-title"></h1><p id="journal-line"></p><canvas id="journal-chart" width="568" height="400" aria-label="Your route this evening"></canvas><dl id="journal-rows"></dl><button id="again" type="button">ANOTHER EVENING <kbd>Enter</kbd></button></section>
+<section id="unsupported" class="card"><h1>EMBER DRIFT</h1><p>This coast needs WebGL 2. Please open it in a current desktop browser with graphics acceleration turned on.</p></section>
+<p id="loading">Folding paper lanterns…</p>
+<p id="status" role="status" aria-live="polite"></p>
+</body>
+</html>
