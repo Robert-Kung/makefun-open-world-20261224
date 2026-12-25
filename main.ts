@@ -2,7 +2,7 @@
 // Publishes the sky-lantern game in game/ and its four self-rendered screenshots, then writes the
 // judge's dossier with the unmodified make.fun library. Same input files, same output bytes.
 //   MAKEFUN_OUTPUT_DIR=../out_v3 node main.ts
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -33,7 +33,8 @@ publishFolder('screenshots');
 try {
   const dossier = buildDossier(outputDir, GATE_LIMITS);
   writeFileSync(join(outputDir, 'dossier.json'), dossier);
-  console.log(`EMBER DRIFT handed in: dossier.json is ${dossier.length} bytes`);
+  const screenshotCount = readdirSync(join(outputDir, 'screenshots')).length;
+  console.log(`EMBER DRIFT handed in: dossier.json is ${dossier.length} bytes, screenshots/ has ${screenshotCount} files`);
 } catch (problem) {
   if (!(problem instanceof DossierError)) throw problem;
   console.error(`EMBER DRIFT not handed in: ${problem.message}`);
