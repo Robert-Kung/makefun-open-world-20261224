@@ -1,7 +1,7 @@
 // EMBER DRIFT: hand-in program (Node 22, standard library only).
 // Publishes the sky-lantern game in game/ and its four self-rendered screenshots, then writes the
 // judge's dossier with the unmodified make.fun library. Same input files, same output bytes.
-//   MAKEFUN_OUTPUT_DIR=../out_v2 node main.ts
+//   MAKEFUN_OUTPUT_DIR=../out_v3 node main.ts
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

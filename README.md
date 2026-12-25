@@ -12,7 +12,9 @@ Carry the sacred hearth ember to the Offshore Cape Lighthouse before sunset:
 
 - **Sky-Lantern Wind-Layer Flight**: Heat the burner (`W` / `Space`) to climb or vent (`S` / `Shift`) to descend into three distinct altitude wind highways (**Sea Breeze**, **Valley Wind**, **Ridge Monsoon**).
 - **Seamless On-Foot Exploration**: Touch down on beaches, terraced cliff plazas, or salt-pan dikes and press `F` to moor the lantern and explore on foot (`WASD` + `Space`).
-- **World-Reshaping Kilns**: Ignite the Tea Kiln in **Stairlight Town**, the bridge brazier on **Red-Arch Viaduct**, or the salt kiln in **Mirror Salt Pans** (`E`) to launch thermal updrafts, release drifting sky lanterns, and shift the wind currents toward the **Cape Lighthouse**.
+- **Five World-Reshaping Hearths**: Ignite (`E`) the Tea Kiln in **Stairlight Town**, the brazier on **Red-Arch Viaduct**, the stove in **Mirror Salt Pans**, the Tea Ridge Brazier in the **Jade Pavilion** (it pulls the winding Ridge Monsoon straight) or the **Tidewatch Islet** beacon (it raises a golden updraft mid-bay). Each one shifts the wind toward the **Cape Lighthouse**.
+- **Twelve Survey Stones**: Read them on foot to ink each stretch of wind road on your chart.
+- **A Living Coast**: A little train steams over the viaduct, egrets fly the wind roads, and kites, boats and chimney smoke all answer to the same wind.
 - **1:1 Topographic Sea Chart**: Press `M` to open **The Ember Coast** contour chart (generated from the exact same heightfield as the 3D world) and click anywhere to set a waypoint.
 
 ## Run Locally
